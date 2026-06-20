@@ -1,19 +1,3 @@
-function getScrollContainer() {
-  const all = document.querySelectorAll('*');
-  for (let i = 0; i < all.length; i++) {
-    const el = all[i];
-    const style = window.getComputedStyle(el);
-    if (
-      el.scrollHeight > el.clientHeight &&
-      el.clientHeight > window.innerHeight * 0.8 &&
-      el.getBoundingClientRect().left < 50 &&
-      (style.overflow === 'auto' || style.overflow === 'scroll' ||
-       style.overflowY === 'auto' || style.overflowY === 'scroll')
-    ) return el;
-  }
-  return document.documentElement;
-}
-
 const container = document.createElement('div');
 
 // this is working; data-autoscroll-container=true element is different from the side bar in claude which
@@ -88,7 +72,9 @@ function pnToggle() {
 function cleanPromptText(card) {
     return card.textContent
         .replace(/^You said:\s*/i, '')           // remove "You said:"
-        .replace(/\d{1,2}:\d{2}\s*(AM|PM)/i, '') // remove timestamp
+        // timestamps depends on the recency. It can be 10:45 PM, Aug 10 or Aug 10, 2025
+        .replace(/\d{1,2}:\d{2}\s*(AM|PM)/i, '') // removed 10:45 PM
+        .replace(/[A-Z][a-z]{2}\s+\d{1,2}(,\s*\d{4})?/g, '') // removes Aug 10 or Aug 10, 2025
         .replace(/[\ue000-\uf8ff]/g, '')          // remove icon symbols
         .replace(/(.+)\1/s, '$1')                 // remove duplicated text
         .trim();
