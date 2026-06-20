@@ -48,7 +48,23 @@ function buildList() {
     });
 }
 
-function scrollToContainer(card, padding = 10) {
+function getScrollContainer() {
+  const all = document.querySelectorAll('*');
+  for (let i = 0; i < all.length; i++) {
+    const el = all[i];
+    const style = window.getComputedStyle(el);
+    if (
+      el.scrollHeight > el.clientHeight &&
+      el.clientHeight > window.innerHeight * 0.8 &&
+      el.getBoundingClientRect().left < 50 &&
+      (style.overflow === 'auto' || style.overflow === 'scroll' ||
+       style.overflowY === 'auto' || style.overflowY === 'scroll')
+    ) return el;
+  }
+  return document.documentElement;
+}
+
+function scrollToCard(card, padding = 10) {
     const scrollContainer = getScrollContainer();
 
     // get dimensions of the prompt box
@@ -78,5 +94,5 @@ function cleanPromptText(card) {
 buildList();
 
 /* rebuild list when new prompts are added */
-const observer = new MutationObserver(function() { buildList(); });
-observer.observe(document.body, { childList: true, subtree: true });
+// const observer = new MutationObserver(function() { buildList(); });
+// observer.observe(document.body, { childList: true, subtree: true });
