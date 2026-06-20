@@ -1,0 +1,170 @@
+  /* === TAB (collapsed state) === */
+  #pn-tab {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    background: #534AB7;
+    border-radius: 8px 0 0 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 4px;
+    z-index: 99999;
+    transition: right 0.25s ease, width 0.2s;
+    user-select: none;
+  }
+  #pn-tab:hover { width: 32px; }
+  #pn-tab.shifted { right: 260px; }
+
+  #pn-tab-icon {
+    font-size: 16px;
+    color: #EEEDFE;
+    margin-bottom: 6px;
+  }
+  #pn-tab-label {
+    writing-mode: vertical-rl;
+    font-size: 11px;
+    color: #EEEDFE;
+    letter-spacing: 0.05em;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* === SIDEBAR === */
+  #pn-sidebar {
+    position: fixed;
+    right: -260px;
+    top: 0;
+    height: 100vh;
+    width: 260px;
+    background: #ffffff;
+    border-left: 0.5px solid rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    z-index: 99998;
+    transition: right 0.25s ease;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #pn-sidebar.open { right: 0; }
+
+  /* dark mode */
+  @media (prefers-color-scheme: dark) {
+    #pn-sidebar {
+      background: #1e1e1e;
+      border-left-color: rgba(255,255,255,0.1);
+    }
+    .pn-item:hover { background: rgba(255,255,255,0.05); }
+    .pn-item.active { background: #26215C; }
+    .pn-preview { color: rgba(255,255,255,0.5); }
+    .pn-item:hover .pn-preview,
+    .pn-item.active .pn-preview { color: rgba(255,255,255,0.9); }
+    .pn-num { color: rgba(255,255,255,0.3); }
+    .pn-title { color: rgba(255,255,255,0.9); }
+    .pn-close { color: rgba(255,255,255,0.4); }
+    .pn-close:hover { color: rgba(255,255,255,0.9); }
+    #pn-header { border-bottom-color: rgba(255,255,255,0.1); }
+    #pn-list::before { background: rgba(255,255,255,0.1); }
+    .pn-dot { background: #1e1e1e; border-color: rgba(255,255,255,0.25); }
+  }
+
+  #pn-header {
+    padding: 14px 14px 10px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .pn-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #111;
+  }
+  .pn-close {
+    font-size: 18px;
+    color: #aaa;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    padding: 0;
+  }
+  .pn-close:hover { color: #111; }
+
+  /* === LIST === */
+  #pn-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+  }
+  #pn-list::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 16px;
+    bottom: 16px;
+    width: 1px;
+    background: rgba(0,0,0,0.1);
+    pointer-events: none;
+  }
+
+  /* === ITEM === */
+  .pn-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 6px 6px 0;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .pn-item:hover { background: #f5f5f5; }
+  .pn-item.active { background: #EEEDFE; }
+
+  .pn-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid rgba(0,0,0,0.2);
+    flex-shrink: 0;
+    margin-top: 3px;
+    margin-left: 18px;
+    z-index: 1;
+    transition: all 0.15s;
+  }
+  .pn-item:hover .pn-dot { border-color: #7F77DD; background: #7F77DD; }
+  .pn-item.active .pn-dot { border-color: #534AB7; background: #534AB7; }
+
+  .pn-content { flex: 1; min-width: 0; }
+  .pn-num {
+    font-size: 10px;
+    color: #aaa;
+    margin-bottom: 1px;
+  }
+  .pn-preview {
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+    transition: color 0.15s;
+  }
+  .pn-item:hover .pn-preview {
+    white-space: normal;
+    color: #111;
+  }
+  .pn-item.active .pn-preview {
+    white-space: normal;
+    color: #3C3489;
+  }

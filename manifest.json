@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Navigator",
+  "version": "1.0",
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
