@@ -15,7 +15,11 @@ function getScrollContainer() {
 }
 
 const container = document.createElement('div');
-const scrollContainer = getScrollContainer();
+
+// this is working; data-autoscroll-container=true element is different from the side bar in claude which
+// shows all the chats. This results in just one container that is found and can be scrolled.
+const scrollContainer = document.querySelector('[data-autoscroll-container="true"]');
+
 container.id = "prompt-container";
 container.innerHTML = `
   <div id="pn-tab">
