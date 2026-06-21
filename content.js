@@ -2,7 +2,7 @@ const container = document.createElement('div');
 
 // this is working; data-autoscroll-container=true element is different from the side bar in claude which
 // shows all the chats. This results in just one container that is found and can be scrolled.
-const scrollContainer = document.querySelector('[data-autoscroll-container="true"]');
+let scrollContainer = document.querySelector('[data-autoscroll-container="true"]');
 
 container.id = "prompt-container";
 container.innerHTML = `
@@ -94,6 +94,7 @@ const observer = new MutationObserver(() => {
         const cards = document.querySelectorAll('.mb-1.mt-6.group');
         const lastPromptContent = cards[cards.length - 1].textContent;
         if (cards.length != previousPromptCount || previousPromptContent != lastPromptContent) {
+            scrollContainer = document.querySelector('[data-autoscroll-container="true"]');
             buildList(cards);
             previousPromptContent = lastPromptContent;
             previousPromptCount = cards.length;
