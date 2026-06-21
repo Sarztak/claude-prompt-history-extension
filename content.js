@@ -26,8 +26,8 @@ document.getElementById('pn-tab').addEventListener('click', pnToggle);
 document.querySelector('.pn-close').addEventListener('click', pnToggle);
 
 
-function buildList() {
-    const cards = document.querySelectorAll('.mb-1.mt-6.group');
+function buildList(cards) {
+    // const cards = document.querySelectorAll('.mb-1.mt-6.group');
     const list = document.getElementById('pn-list');
     list.innerHTML = '';
 
@@ -77,11 +77,53 @@ function cleanPromptText(card) {
         .replace(/[A-Z][a-z]{2}\s+\d{1,2}(,\s*\d{4})?/g, '') // removes Aug 10 or Aug 10, 2025
         .replace(/[\ue000-\uf8ff]/g, '')          // remove icon symbols
         .replace(/(.+)\1/s, '$1')                 // remove duplicated text
+        .replace(/\d+\s*\/\s*\d+\s*$/, '')  // remove trailing "2 / 2"; these are due to prompt replay or chat branching
         .trim();
 }
 
-buildList();
+// in order to handle change in prompt content or when a new chat is loaded the content of the last prompt is checked or the total number of prompts
+// if any other prompt is edited or replayed then the total number of prompts will change because a replay or edit trigger a new branch altering
+// the total number of prompts. If the last prompt is changed then its content is checked.
+// of course this won't work at the edge case when two different chats have identical number of prompts and the last prompt is the same
+// of this case instead prompt sampling can be applied. 
+let previousPromptContent = '';
+let previousPromptCount = 0;
+const observer = new MutationObserver(() => {
+    clearTimeout(observer._timer);
+    observer._timer = setTimeout(() => {
+        const cards = document.querySelectorAll('.mb-1.mt-6.group');
+        const lastPromptContent = cards[cards.length - 1].textContent;
+        if (cards.length != previousPromptCount || previousPromptContent != lastPromptContent) {
+            buildList(cards);
+            previousPromptContent = lastPromptContent;
+            previousPromptCount = cards.length;
+        }
+    }, 500);
+})
+observer.observe(document.body, {childList: true, subtree: true});
 
-/* rebuild list when new prompts are added */
-// const observer = new MutationObserver(function() { buildList(); });
-// observer.observe(document.body, { childList: true, subtree: true });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
